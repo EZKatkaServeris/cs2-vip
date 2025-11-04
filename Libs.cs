@@ -17,18 +17,12 @@ using CounterStrikeSharp.API.Modules.Admin;
 using CounterStrikeSharp.API.Modules.Utils;
 using CounterStrikeSharp.API.Modules.Menu;
 using static CounterStrikeSharp.API.Core.Listeners;
-using System.Runtime.Intrinsics.Arm;
-using static System.Runtime.InteropServices.JavaScript.JSType;
 using Nexd.MySQL;
-using System.Runtime.ExceptionServices;
 using CounterStrikeSharp.API.Core.Attributes;
 using Microsoft.Extensions.Logging;
 using CounterStrikeSharp.API.Modules.Entities;
 using CounterStrikeSharp.API.Modules.Timers;
 using CounterStrikeSharp.API.Modules.Memory;
-using System.Runtime.InteropServices;
-using CounterStrikeSharp.API.Modules.Entities.Constants;
-using CSTimer = CounterStrikeSharp.API.Modules.Timers;
 using System.Globalization;
 
 namespace VIP

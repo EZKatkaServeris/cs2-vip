@@ -17,11 +17,7 @@ using CounterStrikeSharp.API.Modules.Admin;
 using CounterStrikeSharp.API.Modules.Utils;
 using CounterStrikeSharp.API.Modules.Menu;
 using static CounterStrikeSharp.API.Core.Listeners;
-using System.Runtime.Intrinsics.Arm;
-using static System.Runtime.InteropServices.JavaScript.JSType;
-
 using Nexd.MySQL;
-using System.Runtime.ExceptionServices;
 using CounterStrikeSharp.API.Core.Attributes;
 using Microsoft.Extensions.Logging;
 using CounterStrikeSharp.API.Modules.Entities;
@@ -30,8 +26,6 @@ using CounterStrikeSharp.API.Modules.Timers;
 using System.Security.Cryptography;
 using CounterStrikeSharp.API.Modules.Memory;
 using System.Threading.Channels;
-using System.Reflection.Metadata;
-using System.Net;
 
 namespace VIP;
 [MinimumApiVersion(130)]
@@ -58,7 +52,7 @@ public partial class VIP : BasePlugin, IPluginConfig<ConfigVIP>
     private static readonly int?[] Used = new int?[65];
     private static readonly int?[] LastUsed = new int?[65];
     private static readonly int?[] RespawnUsed = new int?[64];
-    private static readonly int?[] HaveDoubble = new int?[64];
+    private static readonly int?[] HaveDouble = new int?[64];
     private static readonly int?[] HaveReservation = new int?[64];
     private static readonly int?[] allow_bombinfo = new int?[64];
 
@@ -369,7 +363,7 @@ public partial class VIP : BasePlugin, IPluginConfig<ConfigVIP>
 
         if (IsVIP[client] == 0)
             return;
-        if (HaveDoubble[client] != 0)
+        if (HaveDouble[client] != 0)
         {
             if ((LF[client] & PlayerFlags.FL_ONGROUND) != 0 && (flags & PlayerFlags.FL_ONGROUND) == 0 &&
                 (buttons & PlayerButtons.Jump) == 0 && (buttons & PlayerButtons.Jump) != 0)
@@ -532,10 +526,9 @@ public partial class VIP : BasePlugin, IPluginConfig<ConfigVIP>
         var client = controller.Index;
         if (IsVIP[client] == 1)
         {
-            if (Config.EnableVIPAcceries)
+            if (Config.EnableVIPAccessories)
             {
-                if (Config.CommandOnGroup.Acceries > get_vip_group(controller)) return;
-                //controller.PlayerPawn.Value.Health = Config.RewardsClass.SpawnHP;
+                if (Config.CommandOnGroup.Accessories > get_vip_group(controller)) return;
                 set_armor(controller, Config.RewardsClass.SpawnArmor);
                 controller.PlayerPawn.Value.Health = Config.RewardsClass.SpawnHP;
 
@@ -547,7 +540,7 @@ public partial class VIP : BasePlugin, IPluginConfig<ConfigVIP>
                 {
                     GiveItem(controller, "item_defuser");
                 }
-                if (LastUsed[client] != 2 || LastUsed[client] != 3)
+                if (LastUsed[client] != 2 && LastUsed[client] != 3)
                 {
                     foreach (var weapon in Config.SpawnItems)
                     {

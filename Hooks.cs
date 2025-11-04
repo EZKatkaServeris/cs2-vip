@@ -17,11 +17,7 @@ using CounterStrikeSharp.API.Modules.Admin;
 using CounterStrikeSharp.API.Modules.Utils;
 using CounterStrikeSharp.API.Modules.Menu;
 using static CounterStrikeSharp.API.Core.Listeners;
-using System.Runtime.Intrinsics.Arm;
-using static System.Runtime.InteropServices.JavaScript.JSType;
-
 using Nexd.MySQL;
-using System.Runtime.ExceptionServices;
 using CounterStrikeSharp.API.Core.Attributes;
 using Microsoft.Extensions.Logging;
 using CounterStrikeSharp.API.Modules.Entities;
@@ -163,7 +159,7 @@ namespace VIP
                     int?[] HaveC4 = new int?[65];
 
                     CCSPlayerController player = l_player;
-                    if (player == null && !player.IsValid)
+                    if (player == null || !player.IsValid)
                     {
                         return HookResult.Continue;
                     }
@@ -249,22 +245,21 @@ namespace VIP
                     );
                 }
 
-                if (Config.EnableDoubbleJump)
+                if (Config.EnableDoubleJump)
                 {
-                    if (Config.CommandOnGroup.DoubbleJump > HaveGroup[client])
+                    if (Config.CommandOnGroup.DoubleJump > HaveGroup[client])
                     {
                         return HookResult.Continue;
                     }
-                    HaveDoubble[client] = 1;
+                    HaveDouble[client] = 1;
                 }
                 else
                 {
-                    HaveDoubble[client] = 0;
+                    HaveDouble[client] = 0;
                 }
 
                 if (Round < Config.MinimumRoundToUseCommands)
                 {
-                    //player.PrintToChat($" {Config.Prefix} {Config.TranslationClass.MustBeThird}");
                     return HookResult.Stop;
                 }
 
@@ -353,7 +348,6 @@ namespace VIP
                     player.PrintToChat($" {Config.Prefix} {Localizer["WeaponAWP"]}");
                     Used[client] = 1;
                 }
-                //player.PrintToChat($"{Config.Prefix} You can use /ak for give AK47 or /m4 for give M4A1");
             }
             return HookResult.Continue;
         }
@@ -469,9 +463,7 @@ namespace VIP
                 {
                     var AttackerMoneys = MoneyValueAttacker.Account;
                     MoneyValueAttacker.Account = AttackerMoneys + Config.RewardsClass.KillMoney;
-                    //attacker.PrintToChat($" {Config.Prefix} You got {ChatColors.Lime}+{Config.RewardsClass.KillMoney} ${ChatColors.Default} for kill player {ChatColors.LightRed}{player.PlayerName}{ChatColors.Default}, enjoy.");
                     attacker.PrintToChat($" {Config.Prefix} {Localizer["MoneyRewards", Config.RewardsClass.KillMoney, player.PlayerName]}");
-
                 }
                 if (Config.GiveHPAfterKill)
                 {

@@ -17,21 +17,13 @@ using CounterStrikeSharp.API.Modules.Admin;
 using CounterStrikeSharp.API.Modules.Utils;
 using CounterStrikeSharp.API.Modules.Menu;
 using static CounterStrikeSharp.API.Core.Listeners;
-using System.Runtime.Intrinsics.Arm;
-using static System.Runtime.InteropServices.JavaScript.JSType;
-
 using Nexd.MySQL;
-using System.Runtime.ExceptionServices;
 using CounterStrikeSharp.API.Core.Attributes;
 using Microsoft.Extensions.Logging;
 using CounterStrikeSharp.API.Modules.Entities;
 using CounterStrikeSharp.API.Modules.Timers;
 using CounterStrikeSharp.API.Modules.Memory;
-using System.Runtime.InteropServices;
 using CounterStrikeSharp.API.Modules.Entities.Constants;
-using CSTimer = CounterStrikeSharp.API.Modules.Timers;
-using CounterStrikeSharp.API.Modules.Admin;
-using System.Drawing;
 
 
 namespace VIP;
@@ -44,12 +36,12 @@ public class ConfigVIP : BasePluginConfig
     [JsonPropertyName("GiveMoneyAfterKill")] public bool GiveMoneyAfterKill { get; set; } = true;
     [JsonPropertyName("AllowKillMessages")] public bool AllowKillMessages { get; set; } = true;
     [JsonPropertyName("EnableVIPPrefix")] public bool EnableVIPPrefix { get; set; } = true;
-    [JsonPropertyName("EnableVIPAcceries")] public bool EnableVIPAcceries { get; set; } = true;
+    [JsonPropertyName("EnableVIPAcceries")] public bool EnableVIPAccessories { get; set; } = true;
     [JsonPropertyName("EnableVIPColoredSmokes")] public bool EnableVIPColoredSmokes { get; set; } = true;
     [JsonPropertyName("EnableFalldamage")] public bool EnableFalldamage { get; set; } = false;
     [JsonPropertyName("RespawnAllowed")] public bool RespawnAllowed { get; set; } = true;
     [JsonPropertyName("DetonateRewards")] public bool DetonateRewards { get; set; } = true;
-    [JsonPropertyName("EnableDoubbleJump")] public bool EnableDoubbleJump { get; set; } = true;
+    [JsonPropertyName("EnableDoubbleJump")] public bool EnableDoubleJump { get; set; } = true;
     [JsonPropertyName("KnifeDMGEnable")] public bool KnifeDMGEnable { get; set; } = false;
     [JsonPropertyName("WelcomeMessageEnable")] public bool WelcomeMessageEnable { get; set; } = true;
     [JsonPropertyName("ReservedSlotsForVIP")] public int ReservedSlotsForVIP { get; set; } = 1;
@@ -120,14 +112,13 @@ public class CommandOnGroup
     [JsonPropertyName("Respawn")] public int Respawn { get; set; } = 0;
     [JsonPropertyName("Pack")] public int Pack { get; set; } = 0;
     [JsonPropertyName("Weapons")] public int Weapons { get; set; } = 0;
-    [JsonPropertyName("Acceries")] public int Acceries { get; set; } = 0;
+    [JsonPropertyName("Acceries")] public int Accessories { get; set; } = 0;
     [JsonPropertyName("Smoke")] public int Smoke { get; set; } = 0;
-    [JsonPropertyName("DoubbleJump")] public int DoubbleJump { get; set; } = 0;
+    [JsonPropertyName("DoubbleJump")] public int DoubleJump { get; set; } = 0;
     [JsonPropertyName("BombInfo")] public int BombInfo { get; set; } = 0;
     [JsonPropertyName("Glow")] public int Glow { get; set; } = 0;
     [JsonPropertyName("ReservedSlots")] public int ReservedSlots { get; set; } = 0;
     [JsonPropertyName("Flash")] public int Flash { get; set; } = 0;
-
     [JsonPropertyName("BHop")] public int BHop { get; set; } = 0;
 }
 
